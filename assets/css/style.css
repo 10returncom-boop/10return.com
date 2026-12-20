@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .35s,color .35s;-webkit-font-smoothing:antialiased}
+body{font-family:"Chiron GoRound TC","Noto Sans TC","Source Han Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .35s,color .35s;-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
 img{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -162,6 +162,16 @@ h3{font-size:1.15rem;font-weight:700}
 .acc-item.open .acc-ico{transform:rotate(180deg)}
 .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;background:var(--card2)}
 .acc-body-in{padding:0 18px 16px;color:var(--text2)}
+.acc-head-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;flex:1}
+.acc-head-text{flex:1;min-width:0;line-height:1.35}
+.acc-date{font-size:.78rem;color:var(--text3);font-weight:400;white-space:nowrap}
+@media (max-width:640px){.acc-head-main{gap:8px}.acc-date{display:none}}
+
+/* Accordion 2 欄卡片 */
+.acc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;border:0;overflow:visible;background:transparent}
+.acc-grid .acc-item{border:1px solid var(--border);border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:0 2px 10px rgba(20,12,40,.06)}
+.acc-grid .acc-item:last-child{border-bottom:1px solid var(--border)}
+@media (max-width:760px){.acc-grid{grid-template-columns:1fr}}
 
 /* ============ Timeline ============ */
 .timeline{display:grid;grid-template-columns:90px 30px 1fr;gap:0;position:relative}
@@ -484,3 +494,9 @@ a.cd,a.cd:hover{text-decoration:none;color:inherit}
 .err-card{max-width:640px;text-align:center}
 .err-code{font-size:4.2rem;font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .err-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+
+/* shop-off:20261113 start */
+/* 測試期間隱藏商店入口；測試完成後刪除本段即可恢復 */
+#skShopEntry{display:none!important}
+a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!important}
+/* shop-off:20261113 end */

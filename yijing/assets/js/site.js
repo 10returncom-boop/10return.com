@@ -5,7 +5,7 @@
   /* ---------------- MegaMenu ---------------- */
   var header = document.querySelector(".site-header");
   var panel = document.getElementById("megaPanel");
-  var triggers = Array.prototype.slice.call(document.querySelectorAll(".mega-nav a[data-menu]"));
+  var triggers = Array.prototype.slice.call(document.querySelectorAll(".mega-nav a[data-panel]"));
   var sections = panel ? Array.prototype.slice.call(panel.querySelectorAll(".mega-section")) : [];
   var closeTimer = null;
 
@@ -13,7 +13,7 @@
     if (!header || !panel) return;
     clearTimeout(closeTimer);
     header.classList.add("menu-open");
-    triggers.forEach(function (t) { t.classList.toggle("is-hot", t.dataset.menu === slug); });
+    triggers.forEach(function (t) { t.classList.toggle("is-hot", t.dataset.panel === slug); });
     sections.forEach(function (s) { s.classList.toggle("is-active", s.dataset.panel === slug); });
   }
 
@@ -26,13 +26,13 @@
   }
 
   triggers.forEach(function (t) {
-    t.addEventListener("mouseenter", function () { showMenu(t.dataset.menu); });
-    t.addEventListener("focus", function () { showMenu(t.dataset.menu); });
+    t.addEventListener("mouseenter", function () { showMenu(t.dataset.panel); });
+    t.addEventListener("focus", function () { showMenu(t.dataset.panel); });
     t.addEventListener("click", function (e) {
       // 觸控裝置：第一次點開選單，第二次才進連結
       if (window.matchMedia("(hover: none)").matches && !t.classList.contains("is-hot")) {
         e.preventDefault();
-        showMenu(t.dataset.menu);
+        showMenu(t.dataset.panel);
       }
     });
   });

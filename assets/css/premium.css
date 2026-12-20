@@ -1,0 +1,445 @@
+/* =========================================================
+   念十回 の 星靈宇宙 — 首頁 Premium 設計層（方向 B 柔霧星空）
+   檔案：assets/css/premium.css
+   只作用於 body.home-premium，不影響站內其他頁面
+   語言：霧白雲海 × 深墨藍大標題 × 香檳金星芒 × 柔紫霧藍，明亮通透不陰暗
+   ========================================================= */
+
+body.home-premium{
+  --ink:#2E3A59;          /* 深墨藍：標題 / 實心鈕 / 頁尾底 */
+  --ink-2:#3C4A6E;
+  --paper:#F6F3FB;        /* 霧白 */
+  --paper-2:#EFEAF7;      /* 章節交錯淺紫 */
+  --paper-3:#E4DDF0;
+  --gold:#B8923E;         /* 焦點香檳金 */
+  --gold-lt:#D4AF6A;
+  --gold-dim:rgba(184,146,62,.24);
+  --jade:#8E86B8;         /* 柔紫（取代舊墨綠） */
+  --jade-lt:#A9A2CC;
+  --sky:#AFC4DC;          /* 霧藍 */
+  --txt:#2A3348;
+  --txt-2:#4C5570;
+  --txt-3:#8A8FA6;
+  --on-ink:#FFFFFF;
+  --on-ink-2:rgba(255,255,255,.74);
+  --line:rgba(46,58,89,.13);
+  --serif:"Chiron GoRound TC","Noto Sans TC","Source Han Sans TC","思源黑體","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --sans:"Chiron GoRound TC","Noto Sans TC","Source Han Sans TC","思源黑體","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --shadow-s:0 1px 2px rgba(46,58,89,.06),0 10px 30px -18px rgba(46,58,89,.32);
+  --shadow-m:0 2px 6px rgba(46,58,89,.06),0 28px 56px -30px rgba(46,58,89,.40);
+  background:var(--paper);
+  color:var(--txt);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* 舊版星塵層退到底，淡到幾乎不可見 */
+body.home-premium .starfield{opacity:.10;z-index:0;pointer-events:none}
+
+body.home-premium .container{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- 共用小元件 ---------- */
+body.home-premium .eyebrow{
+  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 16px;display:flex;align-items:center;gap:10px;
+}
+body.home-premium .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+body.home-premium .rule{width:44px;height:1px;background:var(--gold);border:0;margin:0 0 22px}
+body.home-premium .h-serif{font-family:var(--serif);font-weight:600;letter-spacing:.02em}
+body.home-premium .num-idx{font-family:var(--serif);font-size:13px;letter-spacing:.18em;color:var(--gold)}
+
+/* ---------- 1. 頂部星象條 ---------- */
+body.home-premium .topbar{
+  background:linear-gradient(180deg,#1F1638 0%,#2E2350 100%);color:#fff;border-bottom:1px solid transparent;
+  font-size:12.5px;letter-spacing:.06em;position:relative;z-index:60;
+}
+body.home-premium .topbar .container{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:38px;flex-wrap:wrap;
+}
+body.home-premium .topbar .tk{display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home-premium .topbar .tk b{color:#fff;font-weight:600}
+body.home-premium .top-links{display:flex;gap:22px;align-items:center}
+body.home-premium .top-links a{color:#fff;text-decoration:none;padding:0;display:inline;position:relative;transition:color .2s}
+body.home-premium .top-links a:hover{color:rgba(255,255,255,.72)}
+
+/* ---------- 2. Header + Mega Menu ---------- */
+body.home-premium .header{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(180deg,#2E2350 0%,#43326E 55%,#543F86 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+body.home-premium .header .nav{display:flex;align-items:center;gap:26px;min-height:72px}
+body.home-premium .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;padding:0;flex:0 0 auto}
+body.home-premium .brand .mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;
+  font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.10);
+}
+body.home-premium .brand .wm{display:flex;flex-direction:column;line-height:1.15}
+body.home-premium .brand .wm b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.06em;color:#fff}
+body.home-premium .brand .wm i{font-style:normal;font-size:9.5px;letter-spacing:.3em;color:rgba(255,255,255,.72);text-transform:uppercase;margin-top:3px}
+
+body.home-premium .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+body.home-premium .nav-links > a,
+body.home-premium .nav-links .dd-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:13.5px;letter-spacing:.04em;color:#fff;text-decoration:none;
+  padding:10px 14px;border-radius:9px;background:none;border:0;cursor:pointer;
+  font-family:var(--sans);transition:color .2s,background .2s;
+}
+body.home-premium .nav-links > a:hover,
+body.home-premium .nav-links .dropdown:hover .dd-btn,
+body.home-premium .nav-links .dropdown.open .dd-btn{color:#fff;background:rgba(255,255,255,.14)}
+body.home-premium .nav-links > a.active{color:#fff;background:rgba(255,255,255,.18);font-weight:600}
+
+body.home-premium .nav-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+body.home-premium .nav-cta{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;
+  background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;letter-spacing:.12em;
+  text-decoration:none;border:1px solid #fff;transition:background .25s,transform .2s,box-shadow .25s;
+}
+body.home-premium .nav-cta:hover{background:#F1EAF9;color:var(--ink);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,12,40,.55)}
+body.home-premium .hamburger{
+  display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-size:15px;cursor:pointer;padding:0;
+}
+body.home-premium .hamburger:hover{border-color:#fff;color:#fff}
+
+/* Mega 面板 */
+body.home-premium .header .nav{position:relative}
+body.home-premium .dropdown{position:static;align-self:stretch;display:flex;align-items:center}
+body.home-premium .toast:empty{display:none}
+body.home-premium .dropdown > .mega-in{
+  position:absolute;left:0;right:0;top:100%;
+  max-width:none;margin:0;padding:38px 34px 34px;
+  background:#FFF;border:1px solid var(--line);border-radius:0 0 18px 18px;
+  box-shadow:0 40px 80px -34px rgba(46,58,89,.32);
+  opacity:0;visibility:hidden;transform:translateY(-6px);pointer-events:none;
+  transition:opacity .24s ease,transform .24s ease,visibility .24s;
+  z-index:65;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 260px;gap:34px;
+}
+body.home-premium .dropdown:hover > .mega-in,
+body.home-premium .dropdown.open > .mega-in,
+body.home-premium .dropdown > .mega-in:focus-within{
+  opacity:1;visibility:visible;transform:none;pointer-events:auto;
+}
+body.home-premium .mega-col h5{
+  font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 14px;
+}
+body.home-premium .mega-col a{
+  display:block;padding:8px 0;font-size:13.5px;letter-spacing:.02em;
+  color:var(--txt-2);text-decoration:none;border-bottom:1px solid rgba(46,58,89,.07);
+  transition:color .18s,padding-left .18s;
+}
+body.home-premium .mega-col a:hover{color:var(--gold);padding-left:6px}
+body.home-premium .mega-col a span{display:block;font-size:11px;color:var(--txt-3);margin-top:3px;letter-spacing:.02em}
+body.home-premium .mega-feature{
+  border-left:1px solid var(--line);padding-left:26px;display:flex;flex-direction:column;justify-content:space-between;
+}
+body.home-premium .mega-feature .mf-k{font-size:10.5px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+body.home-premium .mega-feature h4{font-family:var(--serif);font-size:18px;color:var(--txt);margin:0 0 8px;letter-spacing:.02em}
+body.home-premium .mega-feature p{font-size:12.5px;line-height:1.8;color:var(--txt-2);margin:0 0 16px}
+body.home-premium .mega-feature .mf-link{
+  font-size:12px;letter-spacing:.14em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:3px;align-self:flex-start;
+}
+
+/* ---------- 3. Sidebar ---------- */
+body.home-premium .sidebar{
+  background:#FFF;color:var(--txt);width:360px;max-width:88vw;
+  border-left:1px solid var(--line);
+}
+body.home-premium .sidebar-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:22px 24px;border-bottom:1px solid var(--line);
+}
+body.home-premium .sidebar-head .brand{gap:10px}
+body.home-premium .sidebar-head .brand span{color:var(--txt);font-family:var(--serif);font-size:15px;letter-spacing:.06em}
+body.home-premium .sidebar .theme-toggle{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--txt);cursor:pointer;padding:0;font-size:13px;
+}
+body.home-premium .sidebar-nav{padding:18px 12px;overflow-y:auto;flex:1}
+body.home-premium .sidebar-nav a,
+body.home-premium .sidebar-nav .grp{
+  display:block;color:var(--txt-2);text-decoration:none;font-size:13.5px;letter-spacing:.04em;padding:6px 12px;
+}
+body.home-premium .sidebar-nav .grp{font-size:10.5px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin:16px 0 6px}
+body.home-premium .sidebar-nav a:hover{color:var(--txt);background:var(--paper-2)}
+body.home-premium .sidebar-foot{
+  padding:18px 24px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;color:var(--txt-3);
+}
+
+/* ---------- 4. Breadcrumb ---------- */
+body.home-premium .crumbbar{
+  background:var(--paper);border-bottom:1px solid var(--line);
+  font-size:12px;letter-spacing:.06em;color:var(--txt-3);
+}
+body.home-premium .crumbbar .container{display:flex;align-items:center;gap:10px;min-height:42px;flex-wrap:wrap}
+body.home-premium .crumbbar a{color:var(--txt-3);text-decoration:none;padding:0;display:inline;transition:color .18s}
+body.home-premium .crumbbar a:hover{color:var(--jade)}
+body.home-premium .crumbbar .sep{color:rgba(46,58,89,.26)}
+body.home-premium .crumbbar .cur{color:var(--txt);font-weight:500}
+body.home-premium .crumbbar .home-ico{color:var(--gold);margin-right:2px}
+
+/* ---------- 5. Hero（柔霧星空主視覺） ---------- */
+body.home-premium .hero{
+  position:relative;color:var(--txt);overflow:hidden;
+  padding:0;border-bottom:1px solid var(--line);
+}
+body.home-premium .hero-media{position:absolute;inset:0;z-index:0}
+body.home-premium .hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+}
+body.home-premium .hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(246,243,251,.55) 0%,rgba(246,243,251,.22) 30%,rgba(246,243,251,0) 60%,rgba(246,243,251,0) 100%);
+}
+body.home-premium .hero-in{
+  position:relative;z-index:1;padding:112px 0 92px;
+  display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:end;
+}
+body.home-premium .hero .eyebrow{color:var(--gold)}
+body.home-premium .hero h1{
+  font-family:var(--serif);font-weight:700;color:var(--ink);
+  font-size:clamp(2.7rem,5.6vw,4.3rem);line-height:1.08;letter-spacing:-.005em;margin:0 0 24px;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+body.home-premium .hero h1 .thin{
+  display:block;font-size:.34em;letter-spacing:.34em;color:var(--gold);margin-top:18px;font-weight:400;
+}
+body.home-premium .hero-lead{
+  font-size:15px;line-height:2;color:var(--txt-2);max-width:42em;margin:0 0 36px;letter-spacing:.015em;
+}
+body.home-premium .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+body.home-premium .btn-gold{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;
+  background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:600;
+  letter-spacing:.12em;border:1px solid var(--ink);transition:transform .2s,box-shadow .25s,background .25s;
+}
+body.home-premium .btn-gold:hover{background:var(--ink-2);box-shadow:0 16px 34px -16px rgba(46,58,89,.55);transform:translateY(-2px)}
+body.home-premium .btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;
+  background:rgba(255,255,255,.62);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;
+  letter-spacing:.12em;border:1px solid var(--gold);transition:border-color .22s,background .22s,color .22s;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+body.home-premium .btn-ghost:hover{border-color:var(--gold-dim);background:rgba(255,255,255,.82)}
+
+/* hero 右側數據碑（半透明霧白卡 + 細金邊） */
+body.home-premium .hero-stats{
+  border-left:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+body.home-premium .hero-stats .st{
+  background:rgba(255,255,255,.62);border:1px solid rgba(184,146,62,.28);border-radius:16px;
+  padding:18px 18px 16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-s);
+}
+body.home-premium .hero-stats .st b{
+  display:block;font-family:var(--serif);font-size:28px;line-height:1;color:var(--ink);letter-spacing:-.01em;
+}
+body.home-premium .hero-stats .st span{
+  display:block;margin-top:8px;font-size:11px;letter-spacing:.16em;color:var(--txt-2);
+}
+
+/* ---------- 6. 章節標題 ---------- */
+body.home-premium .section{padding:88px 0}
+body.home-premium .sec-head{max-width:880px;margin:0 0 46px}
+body.home-premium .sec-head h2{
+  font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,2.9vw,2.3rem);
+  letter-spacing:.01em;color:var(--ink);margin:0 0 14px;line-height:1.25;
+}
+body.home-premium .sec-sub{font-size:14px;line-height:1.95;color:var(--txt-2);margin:0;letter-spacing:.015em}
+
+/* ---------- 7. 文化誌三站（獨立網格卡） ---------- */
+body.home-premium .trio{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;
+}
+body.home-premium .site-card{
+  position:relative;background:rgba(255,255,255,.80);padding:34px 30px 30px;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;min-height:330px;border:1px solid var(--line);border-radius:20px;
+  transition:box-shadow .3s,transform .3s,border-color .3s;
+}
+body.home-premium .site-card:hover{
+  transform:translateY(-4px);border-color:rgba(184,146,62,.34);box-shadow:var(--shadow-m);
+}
+body.home-premium .site-card .sc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px}
+body.home-premium .site-card .sc-idx{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--gold)}
+body.home-premium .site-card .sc-cat{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--txt-3)}
+body.home-premium .site-card h3{
+  font-family:var(--serif);font-size:23px;letter-spacing:.02em;color:var(--ink);margin:0 0 6px;line-height:1.35;font-weight:600;
+}
+body.home-premium .site-card .sc-en{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+body.home-premium .site-card p{font-size:13.5px;line-height:1.95;color:var(--txt-2);margin:0 0 26px;flex:1;letter-spacing:.015em}
+body.home-premium .site-card .sc-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:18px;
+  font-size:11.5px;letter-spacing:.18em;color:var(--jade);text-transform:uppercase;
+}
+body.home-premium .site-card .sc-foot .arw{transition:transform .25s;color:var(--gold)}
+body.home-premium .site-card:hover .sc-foot .arw{transform:translateX(5px)}
+body.home-premium .site-card .sc-host{font-size:10.5px;letter-spacing:.04em;color:var(--txt-3);text-transform:none}
+
+/* ---------- 8. 百科卡 ---------- */
+body.home-premium #tradPreview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+body.home-premium #tradPreview .card-trad{
+  background:rgba(255,255,255,.80);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s,border-color .3s;
+}
+body.home-premium #tradPreview .card-trad:hover{
+  box-shadow:var(--shadow-m);transform:translateY(-4px);border-color:rgba(184,146,62,.34);
+}
+body.home-premium #tradPreview .trad-img{aspect-ratio:16/10;overflow:hidden;background:var(--paper-3)}
+body.home-premium #tradPreview .trad-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+body.home-premium #tradPreview .card-trad:hover .trad-img img{transform:scale(1.04)}
+body.home-premium #tradPreview .trad-body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+body.home-premium #tradPreview .trad-tags{display:flex;gap:8px;flex-wrap:wrap}
+body.home-premium #tradPreview .trad-tags .badge{
+  font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  background:#FFF;border:1px solid var(--gold-dim);color:var(--gold);padding:4px 10px;border-radius:999px;
+}
+body.home-premium #tradPreview h3{
+  font-family:var(--serif);font-size:18px;letter-spacing:.02em;color:var(--ink);margin:2px 0 0;font-weight:600;
+}
+body.home-premium #tradPreview .prose{font-size:13px;line-height:1.9;color:var(--txt-2);margin:0 0 12px}
+body.home-premium #tradPreview .btn{
+  margin-top:auto;align-self:flex-start;background:#FFF;border:1px solid rgba(46,58,89,.22);
+  color:var(--ink);border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.14em;padding:9px 18px;
+}
+body.home-premium #tradPreview .btn:hover{border-color:var(--ink);color:var(--ink);background:var(--paper-2)}
+
+/* ---------- 9. 今日星象 / 文章 ---------- */
+body.home-premium #homeExtra .section:first-child{padding-top:0}
+body.home-premium #homeExtra .sec-eyebrow{display:none}
+body.home-premium #homeExtra .card{
+  background:rgba(255,255,255,.80);border:1px solid var(--line);border-radius:20px;box-shadow:none;
+}
+body.home-premium #homeExtra .card-sky{display:flex;gap:0;align-items:stretch;overflow:hidden}
+body.home-premium #homeExtra .sky-img{flex:0 0 116px;overflow:hidden;background:var(--paper-3)}
+body.home-premium #homeExtra .sky-img img{width:100%;height:100%;object-fit:cover}
+body.home-premium #homeExtra .sky-body{padding:18px 20px}
+body.home-premium #homeExtra .sky-body h3{font-family:var(--serif);font-size:16px;letter-spacing:.02em;margin:0 0 7px;color:var(--ink)}
+body.home-premium #homeExtra .sky-body .prose{font-size:12.5px;line-height:1.8;color:var(--txt-2);margin:0}
+body.home-premium #homeExtra .card-post{display:flex;align-items:center;gap:16px;padding:14px 18px;margin-bottom:12px}
+body.home-premium #homeExtra .post-thumb{width:64px;height:64px;flex:0 0 64px;overflow:hidden;border-radius:12px;background:var(--paper-3)}
+body.home-premium #homeExtra .post-thumb img{width:100%;height:100%;object-fit:cover}
+body.home-premium #homeExtra .post-info h3{font-family:var(--serif);font-size:14.5px;letter-spacing:.02em;margin:6px 0 0;color:var(--ink)}
+body.home-premium #homeExtra .post-info time{font-size:11px;letter-spacing:.12em;color:var(--txt-3)}
+body.home-premium #homeExtra .badge{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:#FFF;
+  border:1px solid var(--gold-dim);color:var(--gold);border-radius:999px;padding:3px 10px;
+}
+body.home-premium #homeExtra .grid.g-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+/* ---------- 10. Page Navi ---------- */
+body.home-premium .pagenavi{border-top:1px solid var(--line);background:var(--paper-2)}
+body.home-premium .pagenavi .container{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:96px;flex-wrap:wrap;
+}
+body.home-premium .pagenavi .pg-side{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--txt);
+  font-size:12.5px;font-weight:600;letter-spacing:.1em;padding:10px 4px;transition:color .2s;
+}
+body.home-premium .pagenavi .pg-side i{font-style:normal;color:var(--gold);font-size:15px}
+body.home-premium .pagenavi .pg-side:hover{color:var(--jade)}
+body.home-premium .pagenavi .pg-side[aria-disabled="true"]{opacity:.32;pointer-events:none}
+body.home-premium .pg-nums{display:flex;align-items:stretch;gap:6px}
+body.home-premium .pg-num{
+  min-width:56px;padding:10px 12px;text-align:center;text-decoration:none;border-radius:12px;
+  color:var(--txt-3);border:1px solid transparent;transition:color .2s,border-color .2s,background .2s;
+}
+body.home-premium .pg-num b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:inherit}
+body.home-premium .pg-num span{display:block;font-size:10px;letter-spacing:.14em;margin-top:4px;opacity:.85}
+body.home-premium .pg-num:hover{color:var(--jade);border-color:rgba(142,134,184,.35)}
+body.home-premium .pg-num.is-active{color:#FFF;background:var(--ink);border-color:var(--ink)}
+
+/* ---------- 11. Footer（深墨藍收尾，建立深淺節奏） ---------- */
+body.home-premium .footer{
+  background:var(--ink);color:var(--on-ink-2);border-top:1px solid var(--ink);padding:64px 0 0;
+}
+body.home-premium .footer .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:48px}
+body.home-premium .footer .f-brand b{
+  display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:#FFF;margin-bottom:14px;
+}
+body.home-premium .footer .f-brand p{font-size:12.5px;line-height:2;margin:0;color:var(--on-ink-2);letter-spacing:.015em}
+body.home-premium .footer h5{
+  font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-lt);margin:0 0 16px;
+}
+body.home-premium .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+body.home-premium .footer ul a{font-size:12.5px;color:var(--on-ink-2);text-decoration:none;padding:0;display:inline;transition:color .2s}
+body.home-premium .footer ul a:hover{color:#FFF}
+body.home-premium .footer .f-contact li{font-size:12.5px;line-height:1.8;color:var(--on-ink-2)}
+body.home-premium .footer .f-contact a{color:var(--gold-lt)}
+body.home-premium .footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);padding:20px 0 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:11.5px;letter-spacing:.1em;color:rgba(255,255,255,.45);
+}
+body.home-premium .footer-bottom > span:last-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 14px}
+body.home-premium .footer-bottom a{display:inline;padding:0;color:var(--on-ink-2);text-decoration:none}
+body.home-premium .footer-bottom a:hover{color:#FFF}
+
+/* ---------- 12. 右側頁碼浮標 ---------- */
+body.home-premium .page-rail{
+  position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;
+  display:flex;flex-direction:column;gap:16px;align-items:flex-end;pointer-events:none;
+}
+body.home-premium .page-rail a{
+  pointer-events:auto;display:flex;align-items:center;gap:9px;text-decoration:none;
+  font-size:10.5px;letter-spacing:.16em;color:var(--txt-3);
+}
+body.home-premium .page-rail a i{font-style:normal;width:26px;height:1px;background:rgba(46,58,89,.28);transition:width .25s,background .25s}
+body.home-premium .page-rail a em{font-style:normal;opacity:0;transform:translateX(6px);transition:opacity .22s,transform .22s;white-space:nowrap}
+body.home-premium .page-rail a:hover i,
+body.home-premium .page-rail a.is-active i{width:44px;background:var(--gold)}
+body.home-premium .page-rail a:hover em,
+body.home-premium .page-rail a.is-active em{opacity:1;transform:none}
+body.home-premium .page-rail a.is-active{color:var(--gold)}
+
+/* 浮動元件 */
+body.home-premium .fab{background:var(--ink);border:1px solid var(--ink);color:#FFF}
+body.home-premium .back-top{background:#FFF;border:1px solid var(--line);color:var(--ink)}
+
+/* ---------- 13. 覆蓋基礎層紫漸層，避免殘留 ---------- */
+body.home-premium .btn-primary,
+body.home-premium .chip.on,
+body.home-premium .tagcloud a:hover,
+body.home-premium .pagination button.on{
+  background:var(--grad,var(--ink));background-image:var(--ink);color:#FFF;border-color:var(--ink);
+}
+body.home-premium .btn-primary:hover{background:var(--ink-2)}
+
+/* ---------- 14. 響應式 ---------- */
+@media (max-width:1080px){
+  body.home-premium .mega-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  body.home-premium .mega-feature{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
+  body.home-premium .hero-in{grid-template-columns:1fr;gap:38px;padding:84px 0 64px}
+  body.home-premium .hero-stats{grid-template-columns:repeat(4,1fr)}
+  body.home-premium .trio{grid-template-columns:1fr}
+  body.home-premium #tradPreview,
+  body.home-premium #homeExtra .grid.g-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.home-premium .footer .f-grid{grid-template-columns:1fr 1fr;gap:34px}
+  body.home-premium .page-rail{display:none}
+}
+@media (max-width:760px){
+  body.home-premium .container{padding:0 20px}
+  body.home-premium .nav-links{display:none}
+  body.home-premium .nav-cta{display:none}
+  body.home-premium .header .nav{min-height:64px}
+  body.home-premium .hero-in{padding:66px 0 54px}
+  body.home-premium .hero-stats{grid-template-columns:repeat(2,1fr);gap:12px}
+  body.home-premium .section{padding:60px 0}
+  body.home-premium #tradPreview,
+  body.home-premium #homeExtra .grid.g-3{grid-template-columns:1fr}
+  body.home-premium .pg-nums{display:none}
+  body.home-premium .pagenavi .container{justify-content:space-between;min-height:76px}
+  body.home-premium .footer .f-grid{grid-template-columns:1fr}
+  body.home-premium .topbar .top-links{display:none}
+}
+
+/* 標題斷行平衡 */
+body.home-premium h1,body.home-premium h2,body.home-premium h3{text-wrap:balance}

@@ -1,0 +1,13 @@
+# Wrangler 本地快取（不上傳）
+.wrangler/
+
+# 備份目錄與預覽產出
+_backup/
+_preview/
+
+# 站點備份檔
+*.bak-*
+
+# 系統暫存
+.DS_Store
+Thumbs.db

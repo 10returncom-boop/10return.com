@@ -28,7 +28,10 @@ function routeUrl(route){
   }
   if(seg[0] === "tools"){ if(seg[1] && TOOLS.some(t => t.id === seg[1])) return "tools/" + seg[1] + "/index.html"; return "tools/index.html"; }
   if(seg[0] === "traditions"){ if(seg[1] && TRADITIONS.some(t => t.id === seg[1])) return "traditions/" + seg[1] + "/index.html"; return "traditions/index.html"; }
-  if(seg[0] === "blog") return "blog/index.html";
+  if(seg[0] === "blog"){
+    if(seg[1] && /^post-\d+$/.test(seg[1])) return "blog/" + seg[1] + "/index.html";
+    return "blog/index.html";
+  }
   if(["favorite","sitemap","about"].indexOf(seg[0]) >= 0) return seg[0] + "/index.html";
   return "index.html";
 }
@@ -158,14 +161,26 @@ const HD_CENTERS = [
 
 /* ============ 部落格文章 ============ */
 const BLOG = [
-  {t:"如何透過每日塔羅抽牌自我覺察",cat:"塔羅",date:"2026-09-28",ex:"每日抽牌是簡單又深刻的自我覺察工具…",body:"每日抽一張牌，觀察它與當日生活的呼應，不求解讀的絕對正確，而是藉牌卡開啟與自己的對話。"},
-  {t:"上升星座：你的『社交面具』與人生起點",cat:"星座",date:"2026-09-25",ex:"上升星座是出生時東方地平線的星座，代表你給人的第一印象…",body:"上升星座影響外在形象、氣質與人生初始方向，與太陽、月亮並列人生三大要角。"},
-  {t:"人類圖四大類型白話解說",cat:"人類圖",date:"2026-09-22",ex:"顯示者、生產者、投射者、反映者，你是哪一種？",body:"了解自己的能量類型與人生策略，能大幅減少內耗，讓生命順流。"},
-  {t:"塔羅牌陣怎麼選？三牌陣與凱爾特十字的差異",cat:"塔羅",date:"2026-09-18",ex:"不同問題適合不同牌陣…",body:"三牌陣適合快速看過去現在未來；凱爾特十字適合深入探究一個複雜處境。"},
-  {t:"12星座的本質：行星與元素的秘密",cat:"星座",date:"2026-09-15",ex:"每個星座都由元素與行星能量組成…",body:"火象熱情、土象務實、風象理性、水象感性，搭配守護行星構成星座的底層性格。"},
-  {t:"人類圖能量中心開放與定義的意義",cat:"人類圖",date:"2026-09-12",ex:"定義的中心是穩定能量，開放中心是學習與智慧來源…",body:"有定義的能量中心是你的穩定力量，開放的能量中心則是你吸收與成長的智慧所在。"},
-  {t:"正位與逆位牌的解讀要領",cat:"塔羅",date:"2026-09-08",ex:"逆位不一定是壞事…",body:"逆位常代表能量的內縮、延遲或過度，解讀時結合牌面與問題脈絡，不迷信吉凶。"},
-  {t:"月亮星座：你的內在情緒與安全感",cat:"星座",date:"2026-09-05",ex:"月亮星座反映你未經修飾的情感需求…",body:"月亮掌管內在情緒、直覺與安全感，了解它能更懂自己與親密關係的底層需求。"}
+  {t:"2027 丁未火羊年總運：大環境會往哪裡走",cat:"命理",date:"2027-01-05",ex:"2027 是丁未年，火羊帶來開創與變動。本篇梳理大環境的關鍵節奏，以及一般人可以提前準備的方向。",
+   body:"2027 年為農曆丁未年，生肖屬羊，五行偏向火土之氣。命理上的火羊年，象徵開創、熱情與主動出擊，但也帶來躁動與不安定的成分。看大環境時，不宜只看單一吉凶，而要留意節奏：哪些領域適合往前推進，哪些需要先蹲穩。\n\n從年度總運來看，這類變動型年份通常考驗的是「基本功」：專業是否扎實、資源是否集中、人脈是否可靠。外在機會多，但能接得住多少，取決於自己的底盤。一般人與其追逐熱門話題，不如把時間花在可累積的能力與口碑上。\n\n面對 2027，建議先盤點三件事：手上的核心技能、現有的現金與資源、身邊真正支持你的人。年初定好方向，年中依照實際回調整，不要一次把彈性用完。運勢屬於參考，真正決定結果的，仍是你一步步做出的選擇。"},
+  {t:"2027 十二星座整體運勢：誰開運、誰要沉穩",cat:"星座",date:"2027-01-08",ex:"從星象角度看 2027 十二星座的年度重點，分開創、累積、轉換三種節奏，給你對應的自我提醒。",
+   body:"十二星座在 2027 年可以大致歸成三種年度節奏。第一種是開創型，適合把想做很久的事拿出來推動，主動表達、爭取舞台；第二種是累積型，宜專注深耕現有領域，把專業與作品磨得更精；第三種是轉換型，生活與工作容易出現新的選項，重點是看清楚再換，而非一時情緒決定。\n\n火象星座（牡羊、獅子、射手）能量偏外放，2027 要留意衝動決策與說話分寸；土象星座（金牛、處女、摩羯）適合穩定累積，進步看似緩慢但底子厚；風象星座（雙子、天秤、水瓶）溝通與人際活絡，避免分心；水象星座（巨蟹、天蠍、雙魚）情緒感受力強，記得把情緒與事情分開處理。\n\n星座運勢是一種觀照角度，不是分數排名。無論你屬於哪一型，年初先了解自己的年度主題，遇到機會時評估能力與準備度，遇到壓力時回顧自己的節奏，會比單純看好壞更實用。"},
+  {t:"2027 十二生肖運勢總覽：貴人、轉折與守成",cat:"命理",date:"2027-01-10",ex:"鼠牛虎兔龍蛇馬羊猴雞狗豬，2027 年各自的運勢主軸與需要留意的環節，一篇看懂全年。",
+   body:"十二生肖在 2027 年各有主軸。鼠年出生的人宜整理人脈與資訊，貴人多在熟悉圈子；牛年出生的人適合穩定耕耘，不宜頻繁更換方向；虎年出生的人行動力強，記得三思而後行；兔年出生的人人際順遂，感情與合作有發展空間。\n\n龍年出生的人宜把握展現機會，同時避免過度承諾；蛇年出生的人適合內省與布局，謀定而後動；馬年出生的人衝勁足，要留意健康與休息；羊年出生的人是本命年，宜低調穩紮，把重點放在照顧自己；猴年出生的人反應靈活，進財機會來自多元嘗試。\n\n雞年出生的人宜整理細節與形象，口碑帶來好機緣；狗年出生的人重視家庭與責任，注意情緒溝通；豬年出生的人適合放寬心胸，財富與人緣靠平日常積累。生肖運勢只提供參考角度，實際行事仍要看個人準備與環境變化。"},
+  {t:"2027 愛情與人際運勢：適合主動還是觀察",cat:"星座",date:"2027-01-12",ex:"感情不是算命題，而是選擇題。本篇從年度星象看愛情與人際的大方向，給你經營關係的具體提醒。",
+   body:"年度感情運勢先講一個觀念：星座與流年只能看大環境的氛圍，真正的關係成敗，仍取決於雙方的相處、溝通與現實條件。2027 年的人際氛圍偏向「真誠交流」，喜歡表面熱絡、缺乏實質了解的關係，容易在中段出現考驗。\n\n單身者若想認識對象，適合從興趣、工作、朋友介紹等自然情境出發，認識後多觀察價值觀與生活習慣，而不是只看感覺。已有伴侶的人，今年重點是把日常話題講清楚：金錢、家庭、未來規劃，越能攤開溝通，後面的摩擦越少。\n\n人際方面，2027 年宜保留自己的判斷，不必為了討好而勉強參加所有社交。與其擴充人數，不如經營幾段真心往來的關係。遇到委屈或分歧，先確認對方的意思，再表達自己的感受，是這一年經營關係最實在的做法。"},
+  {t:"2027 財運與職場：轉職、創業與理財的節奏",cat:"命理",date:"2027-01-14",ex:"職場與財富講究時機。2027 哪些環節宜穩紮穩打、哪些可以小步嘗試，本篇整理常見的誤區與提醒。",
+   body:"職場與理財最忌「聽說會賺」就投入。2027 年在工作上，先確認自己的核心價值：是需要更高的穩定性，還是想換個領域試試。轉職前盤點作品集、存款餘裕與下家條件；創業則建議先小規模驗證需求，不要一開始就重壓資金。\n\n理財層面，這類變動年份較容易出現情緒性消費與跟風投資。一般原則是：不懂的標的不碰，急用的錢不投入高風險工具，報酬率承諾得越高、越要先查證。適合自己的配置，是能在睡得著覺的前提下，長期慢慢累積，而非追求一次翻轉。\n\n職場運勢可以當作提醒，不能代替實際調查。遇到升遷、轉職、合作機會，把對方條件、合約與自身風險算清楚，再決定承接與否。年初設定好現金安全墊，是這一年最穩妥的底盤。"},
+  {t:"2027 關鍵星象盤點：土星與木星帶來的大環境影響",cat:"星座",date:"2027-01-16",ex:"木星帶來擴張與機會，土星帶來收斂與責任。盤點 2027 值得留意的星象，以及它對生活各層面的啟示。",
+   body:"占星上，木星常被視為擴張與機會的象徵，帶來視野開闊、願意嘗試的能量；土星則代表收斂、責任與限制，提醒人們面對現實、打穩基礎。兩顆星在一年中的位置變化，會形塑大環境的整體氛圍。\n\n木星能量較強的階段，容易看見更多選項與願景，但也可能過度樂觀；土星能量較強的階段，則適合整理制度、修補缺口、處理長久拖延的事務。對一般人來說，這不是要預測大事，而是理解自己處於哪種節奏：適合進展，還是適合沉澱。\n\n看星象最好的方式，是把它當成季節提醒：春天適合播種，冬天適合休息。把年度星象對照自己的工作、感情與健康，在對的時機做對的事，比單純追問「今年運好不好」更有意義。"},
+  {t:"2027 塔羅年度指引：抽一張牌看你的今年主題",cat:"塔羅",date:"2027-01-18",ex:"塔羅不是預言，而是鏡子。用年度一牌的方式，回顧你今年的能量主題與需要記住的一句話。",
+   body:"塔羅牌反映的是當下的能量狀態與內在趨向，不是注定的結果。年度抽牌可以當作自我對話：靜下心問自己「今年我最需要記住的主題是什麼」，再從牌面圖像裡讀取提示。\n\n若抽到代表開創的牌，今年適合主動表達、踏出熟悉的範圍；若抽到代表累積的牌，宜專注打磨既有作品與能力；若抽到代表轉換的牌，生活可能出現新選擇，重點是看清代價再決定。逆位或困難牌面也不必害怕，它通常提醒你某種能量需要調節，而非宣判壞運。\n\n你可以在本站「免費塔羅」區每日抽牌，觀察牌面與當日生活的呼應。記得：牌給的是鏡像與提醒，真正的行動與選擇，仍然握在你自己手上。"},
+  {t:"2027 身心調適：在變動的時代把自己照顧好",cat:"人類圖",date:"2027-01-20",ex:"環境變動快，身心最容易先繃緊。本篇從能量與策略角度，整理穩定情緒、恢復體力的日常方法。",
+   body:"外在訊息越多，越容易把注意力一直放在別人與新聞上，久了身心會先感到疲憊。人類圖講求認識自己的能量類型與回應方式：有的人適合獨處充電，有的人需要在人群中恢復活力，了解自己的節奏，才不會用錯方法逼自己。\n\n日常穩定身心的方法其實很朴素：固定作息、規律進食、給自己一段不滑手機的時間，適度運動與曬太陽。情緒來的時候先別急著做決定，讓身體感受緩和下來，再回頭看事情。長期失眠、焦慮或情緒低落，建議尋求專業協助，不要硬撐。\n\n2027 年不論外在怎麼變，把照顧自己當成基本功。體力與心情顧好了，面對工作與關係的判斷才會清楚；能穩住自己的人，比較不容易被環境的波動帶著走。"},
+  {t:"2027 開運與避險清單：宜做、忌做的生活提醒",cat:"命理",date:"2027-01-22",ex:"開運不靠大費周章，而是日常習慣。整理 2027 年適合培養的好習慣，以及容易踩的生活與決策地雷。",
+   body:"所謂開運，多數時候是把會拖累自己的習慣拿掉、把會加分的習慣養起來。2027 年適合培養的日常包括：定期整理居住與工作空間，環境清爽心裡也清楚；保持聯繫重要的人，貴人緣分來自平時問候；把財務與文件記錄清楚，遇事才不會慌。\n\n容易踩的地雷則有：一時衝動買入不需要的東西、聽風就是雨地投入不熟悉的標的、情緒激動時簽約或翻臉、忽略身體的警訊硬撐。這些與命理無關，而是一般生活決策常見的盲點，提早察覺就能避開多數麻煩。\n\n傳統命理講究擇吉而為，但真正的好運，往往是穩定作息、誠實待人、按規劃做事累積出來的。年初把清單寫下來，每月回顧一次，讓好習慣慢慢變成自然。"},
+  {t:"從 2026 回顧到 2027 展望：時事變化與個人準備",cat:"星座",date:"2027-01-24",ex:"把過去一年的經驗整理成往後的養分。本篇談時事變動背後的共同課題，以及你可以提前為自己做的準備。",
+   body:"每到換年，回顧比預測更實用。把過去一年做過的選擇、遇到的挫折與得到的經驗整理成幾條心得：哪些事堅持下去有了成果，哪些決定來得太快需要調整。這些經驗會比任何年度運勢都更貼近你自己的狀況。\n\n大環境的變化常帶來共同的課題：適應新的工具與規則、重新評估工作與生活的平衡、在不確定中保留彈性。面對這些議題，與其追趕每一個熱門話題，不如先鞏固自己能掌握的部分：專業、健康、現金與人際。\n\n展望 2027，可以為自己設下幾個具體小目標，而不是空泛的願望。定期檢視進度，遇到變化時彈性調整。不論年度趨勢如何，把自己準備好，機會來時才接得住；這也是星座與命理分享背後真正想提醒的事。"}
 ];
 
 /* ================= 應用程式核心 ================= */
@@ -1228,7 +1243,11 @@ function router(){
   if(seg==="zodiac") renderZodiac(parts[1]);
   else if(seg==="tarot") renderTarot(parts[1]);
   else if(seg==="humandesign") renderHumanDesign(parts[1]);
-  else if(seg==="blog") renderBlog();
+  else if(seg==="blog"){
+    const pm = (parts[1]||"").match(/^post-(\d+)$/);
+    if(pm){ renderArticlePage(Math.min(Math.max(parseInt(pm[1],10)-1,0), BLOG.length-1)); }
+    else renderBlog();
+  }
   else if(seg==="tools") renderTools(parts[1]);
   else if(seg==="sitemap") renderSitemap();
   else if(seg==="traditions") renderTraditions(parts[1]);
@@ -1276,14 +1295,24 @@ function renderHomeExtra(){
   const moonSigns = ["天秤座","天蠍座","射手座","摩羯座","水瓶座","雙魚座","牡羊座","金牛座","雙子座","巨蟹座","獅子座","處女座"];
   const moon = moonSigns[Math.floor((m*30+d)/28) % 12];
   const tarot = TAROT_MAJOR[(d-1) % 22];
-  // 最新文章：取前 3 篇
-  const blogImgs = ["blog_tarot_blue","blog_ascendant_blue","blog_humandesign_blue"];
-  const posts = BLOG.slice(0,3).map((b,i)=>`
-    <div class="card card-hover card-post" onclick="go('#/blog')" style="cursor:pointer">
-      <div class="post-thumb"><img src="assets/home/${blogImgs[i]}.webp" alt="${b.cat}" loading="lazy"></div>
-      <div class="post-info"><span class="badge badge-b">${b.cat}</span><h3>${b.t}</h3><time>${b.date}</time></div>
-      <span class="btn btn-outline btn-sm">閱讀 →</span>
-    </div>`).join("");
+  // 最新文章：2 欄卡片，全部常態展開（取前 6 篇）
+  const posts = BLOG.slice(0,6).map((b,i)=>{
+    const open = "open";
+    const bodyMax = "600px";
+    return `
+    <div class="acc-item ${open}">
+      <div class="acc-head" onclick="this.parentElement.classList.toggle('open');this.parentElement.querySelector('.acc-body').style.maxHeight=this.parentElement.classList.contains('open')?this.parentElement.querySelector('.acc-body').scrollHeight+'px':'0'">
+        <span class="acc-head-main"><span class="badge badge-b">${b.cat}</span><span class="acc-head-text">${b.t}</span><time class="acc-date">${b.date}</time></span>
+        <span class="acc-ico">▼</span>
+      </div>
+      <div class="acc-body" style="max-height:${bodyMax}"><div class="acc-body-in">
+        <p class="prose">${esc(b.ex)}</p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+          <a class="btn btn-outline btn-sm" href="${__ROOT__}blog/post-${i+1}/index.html">閱讀全文 →</a>
+        </div>
+      </div></div>
+    </div>`;
+  }).join("");
   const hero = $("#view-home");
   let sec = hero.querySelector("#homeExtra");
   if(!sec){ sec=document.createElement("div"); sec.id="homeExtra"; hero.appendChild(sec); }
@@ -1314,7 +1343,7 @@ function renderHomeExtra(){
         <div class="sec-eyebrow">星學知識庫</div>
         <h2 class="sec-title">最新文章</h2>
       </div>
-      ${posts}
+      <div class="accordion acc-grid">${posts}</div>
     </div>
   </div>`;
 }
@@ -1328,8 +1357,8 @@ function renderBlog(){
   <div class="container">
     <div class="sec-head" style="padding-top:18px">
       <div class="sec-eyebrow">星學知識庫</div>
-      <h1 class="sec-title">星學知識庫</h1>
-      <p class="sec-sub">星座、塔羅、人類圖的深入文章，助你更懂自己。</p>
+      <h1 class="sec-title">2027 運勢星學文章</h1>
+      <p class="sec-sub">2027 丁未年運勢、十二星座與生肖年度趨勢，結合時事議題的塔羅、占星與人類圖指引。</p>
     </div>
     <div class="card" style="margin-bottom:20px">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -1337,7 +1366,7 @@ function renderBlog(){
         <button class="btn btn-primary" onclick="doBlogSearch()">搜尋</button>
       </div>
       <div class="tagcloud" style="justify-content:flex-start;margin-top:12px">
-        ${["全部","星座","塔羅","人類圖"].map(c=>`<a href="#" class="${(!state.searchQ&&c==="全部")||state.searchQ===c?"":""}" onclick="event.preventDefault();blogFilter('${c}')">${c}</a>`).join("")}
+        ${["全部","星座","塔羅","人類圖","命理"].map(c=>`<a href="#" class="${(!state.searchQ&&c==="全部")||state.searchQ===c?"":""}" onclick="event.preventDefault();blogFilter('${c}')">${c}</a>`).join("")}
       </div>
     </div>
     <div class="grid g-3">
@@ -1365,7 +1394,7 @@ function renderArticlePage(i){
       <h1 class="sec-title">${b.t}</h1>
     </div>
     <div class="card prose">
-      <p>${esc(b.body)}</p>
+      ${b.body.split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}
       <p>本文為${b.cat}主題的知識分享，供參考與娛樂。完整的個人化解讀，建議諮詢專業占星師／塔羅師／人類圖分析師。</p>
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
         <button class="btn btn-outline btn-sm" onclick="go('#/blog')">← 返回文章列表</button>
@@ -1761,6 +1790,7 @@ function renderSitemap(){
     {g:"塔羅占卜",items:[["#/tarot","78張牌意","大阿爾克那翻牌卡＋小阿爾克那總覽"],["#/tarot/three","三牌陣","過去・現在・未來互動占卜"],["#/tarot/celtic","凱爾特十字","十位置深入剖析"],["#/tarot/daily","每日一牌","每日能量指引"]]},
     {g:"人類圖",items:[["#/humandesign","人類圖總覽","認識能量藍圖"],["#/humandesign/types","四大類型","顯示者／生產者／投射者／反映者"],["#/humandesign/centers","能量中心","九大能量中心互動圖"],["#/humandesign/calculator","人類圖計算","繪製專屬身體圖"]]},
     {g:"工具庫（30）",items:TOOLS.map(t=>["#/tools/"+t.id,t.ic+" "+t.name,t.desc])},
+    {g:"2027 運勢文章",items:BLOG.map((b,i)=>["#/blog/post-"+(i+1),b.t,b.cat+" · "+b.date])},
     {g:"更多",items:[["#/blog","星學知識庫","星座、塔羅、人類圖知識文章"],["#/favorite","我的收藏","收藏的星座、塔羅牌與文章"],["#/sitemap","站內導覽","本站完整地圖"],["#/about","關於本站","願景、聲明與聯絡"]]}
   ];
   v.innerHTML = `

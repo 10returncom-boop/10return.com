@@ -15,8 +15,8 @@
   --red-soft: #c25a4a;
   --gold: #a8854e;
   --shadow: 0 10px 30px rgba(40, 30, 12, .08);
-  --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "SimSun", serif;
-  --sans: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  --serif: "Chiron GoRound TC", "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --sans: "Chiron GoRound TC", "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
   --maxw: 1220px;
 }
 
